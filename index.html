@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mohammed Shazin — TERT</title>
+<meta name="claude:search" content="Mohammed Shazin’s TERT portfolio website with a scroll-driven 3D particle sculpture on a black and bone-white theme. It has an intro loader, about, projects, skills and contact sections.">
+<style>
+:root{color-scheme:dark;--ink:#030405;--paper:#e8e5de;--stone:#aaa69e;--line:#e8e5de26;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--ink);color:var(--paper);font:16px/1.7 Inter,system-ui,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;z-index:0}a{color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
+nav{position:fixed;top:env(safe-area-inset-top,0);left:0;right:0;z-index:5;display:flex;justify-content:space-between;padding:22px 5vw;background:linear-gradient(var(--ink),transparent);font-size:13px}
+nav b{letter-spacing:.3em}nav div{display:flex;gap:22px}nav a{text-decoration:none;color:var(--stone)}
+main{position:relative;z-index:1}section{min-height:100vh;padding:110px 7vw;display:flex;flex-direction:column;justify-content:center}
+.r{align-items:flex-end}.col{max-width:500px;text-shadow:0 0 18px #000,0 0 6px #000}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.03em}h1{font-size:clamp(52px,8vw,112px)}h2{font-size:clamp(38px,5vw,66px);margin-bottom:24px}h3{font-size:27px}
+p{color:var(--stone)}.col>p{margin-top:18px}
+.btn{display:inline-block;margin-top:32px;margin-right:12px;padding:12px 26px;border:1px solid var(--paper);border-radius:40px;text-decoration:none;font-size:14px}.btn.solid{background:var(--paper);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;perspective:1100px}
+.card{min-height:290px;padding:28px;border:1px solid var(--line);border-radius:4px;background:linear-gradient(145deg,#15161aee,#050607dd);display:flex;flex-direction:column;justify-content:flex-end;transform-style:preserve-3d;transition:transform .2s,border-color .2s}
+.card:hover{border-color:var(--stone)}.card>*{transform:translateZ(35px)}.card small{color:var(--stone);margin-top:14px}
+dl{margin-top:10px}dl div{padding:18px 0;border-top:1px solid var(--line)}dt{font:24px Georgia,serif}dd{color:var(--stone)}
+#load{position:fixed;inset:0;z-index:10;background:var(--ink);display:grid;place-content:center;text-align:center;transition:opacity .9s,visibility .9s}#load.done{opacity:0;visibility:hidden}
+#load b{font:400 clamp(56px,12vw,130px)/1 Georgia,serif;letter-spacing:.12em}#load i{display:block;height:2px;background:var(--line);margin:30px auto 14px;width:min(320px,70vw)}#load s{display:block;height:100%;width:0;background:var(--paper);box-shadow:0 0 12px #fff8}
+#load span{color:var(--stone);font-size:13px}#skip{display:block;margin:24px auto 0;background:none;border:0;color:var(--stone);cursor:pointer;font:inherit;font-size:13px}.wide{max-width:900px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 40px}
+@media(max-width:700px){section{justify-content:flex-end;padding:100px 24px 60px}.r{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+#load:before,#load:after{content:"";position:absolute;left:0;right:0;height:11vh;background:#000;border:0 solid var(--line);z-index:1;transition:height .9s}#load:before{top:0;border-bottom-width:1px}#load:after{bottom:0;border-top-width:1px}#load.done:before,#load.done:after{height:0}
+.sc{grid-area:1/1;align-self:center;padding:0 24px;opacity:0;font:400 clamp(26px,5vw,52px)/1.2 Georgia,serif;animation:shot 1.8s 3s both}.sc.two2{animation-delay:4.8s}.sc.last{font-size:clamp(46px,10vw,128px);line-height:1;text-transform:uppercase;animation:title 2.8s 6.6s both}
+#count{grid-area:1/1;place-self:center;display:grid;place-items:center;width:min(240px,60vw);aspect-ratio:1;border:2px solid var(--line);border-radius:50%;font:400 clamp(90px,22vw,140px)/1 Georgia,serif;animation:gone .01s 3s forwards}
+@keyframes gone{to{opacity:0;visibility:hidden}}
+.g{display:inline-block;animation:glitch 1.3s steps(1) infinite}
+@keyframes glitch{0%,70%,100%{text-shadow:2px 0 #ff2a4d99,-2px 0 #2ae6ff99;transform:none;clip-path:none}74%{text-shadow:9px 0 #ff2a4d,-9px 0 #2ae6ff;transform:translateX(-6px) skewX(12deg);clip-path:inset(15% 0 40% 0)}80%{transform:translateX(7px);clip-path:inset(55% 0 8% 0)}86%{text-shadow:-6px 0 #ff2a4d,6px 0 #2ae6ff;transform:skewX(-8deg);clip-path:none}}
+#load:not(.done){background:repeating-linear-gradient(#0000 0 3px,#e8e5de0d 3px 4px),var(--ink)}
+@keyframes shot{0%{opacity:0;transform:scale(.94);filter:blur(10px)}30%,70%{opacity:1;filter:blur(0)}100%{opacity:0;transform:scale(1.06);filter:blur(6px)}}
+@keyframes title{0%{opacity:0;letter-spacing:.4em;filter:blur(14px)}40%,100%{opacity:1;letter-spacing:.06em;filter:blur(0);text-shadow:0 0 40px #e8e5de55}}
+#skip{position:absolute;z-index:2;bottom:3vh;right:24px}
+@media(prefers-reduced-motion:reduce){.sc,.g{animation:none!important}.sc.last{opacity:1}#count{display:none}}
+#home .col{max-width:640px}h1 span{display:block;padding-left:.45em;color:transparent;-webkit-text-stroke:1.5px var(--paper);transition:color .5s}h1:hover span{color:var(--paper)}
+.role{font:italic clamp(22px,3vw,34px)/1.3 Georgia,serif;color:var(--paper);min-height:1.4em}.role:after{content:"_";animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.btn,#skip{position:relative;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .2s,box-shadow .3s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px}.card .btn{margin-top:18px;align-self:flex-start;min-height:44px;padding:8px 22px}
+.btn:before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,#0000,#8fa4c088,#0000);transform:skewX(-20deg);transition:left .6s;pointer-events:none}
+.btn:hover,.btn:focus-visible{box-shadow:0 0 28px #e8e5de55,3px 0 #ff2a4d99,-3px 0 #2ae6ff99}.btn:hover:before,.btn:focus-visible:before{left:120%}.btn:active,#skip:active{transform:scale(.95)}
+.rip{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#8fa4c099;pointer-events:none;animation:rip .6s forwards}@keyframes rip{to{transform:scale(16);opacity:0}}
+@media(max-width:700px){nav{flex-direction:column;align-items:center;gap:4px;padding:12px 12px 22px;background:linear-gradient(var(--ink) 65%,transparent)}nav div{gap:4px}nav a{padding:6px 9px}section{padding:120px 20px 48px}.col,.grid{width:100%}.btn{width:100%;margin-right:0;margin-top:14px}.card{min-height:0}.card .btn{width:auto}}
+</style>
+</head>
+<body>
+<div id="load" role="status"><div id="count" aria-hidden="true"><span class="g" id="num">3</span></div><div class="sc"><span class="g">TERT presents</span></div><div class="sc two2">A story of learning, building and innovating</div><div class="sc last"><span class="g">Mohammed<br>Shazin</span></div><button id="skip">Skip intro</button></div>
+<nav><b>TERT</b><div><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div></nav>
+<main>
+<section id="home"><div class="col"><h1>Mohammed<span>Shazin</span></h1><p class="role">I design brands.</p><p>I’m Mohammed Shazin: BCA student, AI and cybersecurity enthusiast, freelance designer and developer.</p><a class="btn solid" href="#work">View work</a><a class="btn" href="#contact">Contact me</a></div></section>
+<section id="about" class="r"><div class="col"><h2>About me</h2><p>I study Bachelor of Computer Applications at AJK College of Arts and Science, Kerala. I’m passionate about AI, cybersecurity and software development, and I like building digital solutions to real problems.</p><p>As a freelance designer I make logos, posters, flyers and presentations for clients.</p><p>My goal is a career in technology, contributing to meaningful work in AI, cybersecurity and software.</p></div></section>
+<section id="work"><h2>Selected work</h2><div class="grid" id="cards"></div></section>
+<section id="skills"><div class="col"><h2>Skills</h2><dl>
+<div><dt>Programming</dt><dd>Python, C, JavaScript, HTML5, CSS3</dd></div>
+<div><dt>Technologies</dt><dd>AI, machine learning fundamentals, cloud computing, cybersecurity fundamentals, web development, DBMS</dd></div>
+<div><dt>Tools</dt><dd>VS Code, Git and GitHub, Microsoft Office, Canva, PowerPoint, Termux</dd></div>
+<div><dt>Creative</dt><dd>Logo, flyer, poster, presentation and graphic design, social content, digital branding</dd></div></dl></div></section>
+<section id="journey" class="r"><div class="col wide"><h2>Journey</h2><div class="two"><dl><div><dt>Freelance Designer</dt><dd>Logos, branding, posters, social creatives and presentations that strengthen clients’ visual identity.</dd></div><div><dt>Junior Software Developer Trainee</dt><dd>Keltron. Practical training in programming, problem solving and application development.</dd></div></dl><dl><div><dt>BCA</dt><dd>AJK College of Arts and Science, 2025 to present</dd></div><div><dt>Higher Secondary</dt><dd>SSMVHSS Edakkazhiyur, completed 2024</dd></div><div><dt>Secondary School</dt><dd>SSMVHSS Edakkazhiyur</dd></div></dl></div><p>Languages: Malayalam, English, Hindi, Tamil.</p><p>Interests: AI, cybersecurity, software and web development, football, photography, technology innovation, gaming, content creation.</p></div></section>
+<section id="contact" class="r"><div class="col"><h2>Let’s build something</h2><p>Learning, Building, and Innovating Every Day.</p><a class="btn solid" href="tel:+919544448155">+91 95444 48155</a><p>Kerala, India</p><p id="links"></p></div></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* EDIT YOUR DETAILS HERE */
+const G='https://github.com/tertbyte';
+const LINKS=[['GitHub',G],['LinkedIn','https://www.linkedin.com/in/mohammed-shazin-4608362b7'],['Instagram','https://www.instagram.com/shaziin.n']];
+const WORK=[ // title, description, tools, link
+['Ayush SkillBridge','An AI-enabled skill platform concept connecting learners, institutions and industry.','AI, web, dashboards',G+'/ayush-skillbridge-ai-vercel-checked'],
+['Data Detective','Concept: upload a CSV, ask questions in plain language and get charts and a report.','AI agents, Python, data visualisation',''],
+['NovaForge','A Web3 game concept with collectible assets, player trading and wallets.','Game systems, blockchain',''],
+['BloodOn','A web app concept that helps people find blood donors and donation opportunities.','Social impact, web',''],
+['Money Talks','A money expense calculator.','HTML',G+'/money-talks-app'],
+['Personal Portfolio','A website showcasing my skills, projects and journey.','HTML',G+'/tertbyte.github.io']];
+
+const $=id=>document.getElementById(id),el=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e};
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+WORK.forEach(([t,d,s,u])=>{const c=el('article');c.className='card';c.append(el('h3',t),el('p',d),el('small',s));
+if(u){const a=el('a','Open project');a.href=u;a.className='btn';c.append(a)}$('cards').append(c);
+if(!calm){c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*14}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*14}deg)`};c.onpointerleave=()=>c.style.transform=''}});
+LINKS.forEach(([n,u])=>{if(u){const a=el('a',n);a.href=u;a.style.marginRight='18px';$('links').append(a)}});
+
+const done=()=>$('load').classList.add('done');
+setTimeout(done,calm?900:9400);
+[2,1].forEach((n,i)=>setTimeout(()=>$('num').textContent=n,(i+1)*1000));$('skip').onclick=done;
+
+/* Infinite scroll: a copy of the first screen sits at the end, then we jump back */
+const loop=$('home').cloneNode(true);loop.removeAttribute('id');loop.querySelectorAll('a').forEach(a=>a.tabIndex=-1);document.querySelector('main').append(loop);
+
+/* Button effects: tap ripple everywhere, magnetic pull with a mouse */
+addEventListener('pointerdown',e=>{const b=e.target.closest('.btn');if(!b||calm)return;const r=b.getBoundingClientRect(),s=el('span');s.className='rip';s.style.left=e.clientX-r.left+'px';s.style.top=e.clientY-r.top+'px';b.append(s);setTimeout(()=>s.remove(),600)});
+if(!calm&&matchMedia('(pointer:fine)').matches)document.querySelectorAll('.btn').forEach(b=>{b.onpointermove=e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.15}px,${(e.clientY-r.top-r.height/2)*.3}px)`};b.onpointerleave=()=>b.style.transform=''});
+const jump=y=>scrollTo({top:y,behavior:'instant'});
+addEventListener('scroll',()=>{if(scrollY>=loop.offsetTop-1)jump(1)},{passive:true});
+addEventListener('wheel',e=>{if(e.deltaY<0&&scrollY<=1)jump(loop.offsetTop-2)},{passive:true});
+
+/* Typed role line on the landing screen */
+const ROLES=['I design brands.','I build for the web.','I explore AI.','I study cybersecurity.'];
+if(!calm){let r=0,c=0;setInterval(()=>{const w=ROLES[r%ROLES.length];c++;document.querySelectorAll('.role').forEach(e=>e.textContent=w.slice(0,c));if(c>w.length+18){c=0;r++}},80)}
+
+/* 3D: one cloud of fragments that reshapes for each section */
+try{
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));document.body.prepend(R.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x030405);scene.fog=new THREE.Fog(0x030405,7,15);
+const cam=new THREE.PerspectiveCamera(45,1,.1,50);cam.position.z=10;
+const N=1400,TAU=Math.PI*2,rnd=()=>Math.random()-.5;
+const shape=f=>Array.from({length:N},(_,i)=>new THREE.Vector3(...f(i/N,i)));
+/* Fragments that spell the monogram */
+const cv=el('canvas');cv.width=120;cv.height=70;const cx=cv.getContext('2d');cx.font='bold 62px Georgia';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('MS',60,37);
+const px=cx.getImageData(0,0,120,70).data,pts=[];for(let i=3;i<px.length;i+=4)if(px[i]>128)pts.push([(i>>2)%120,(i>>2)/120|0]);
+const S=[
+ shape(()=>{const[x,y]=pts[Math.random()*pts.length|0];return[(x-60)*.052,(35-y)*.052,rnd()*.6]}),
+ shape(t=>{const a=t*TAU,r=1.7+.7*Math.cos(3*a);return[r*Math.cos(2*a)+rnd()*.4,r*Math.sin(2*a)+rnd()*.4,Math.sin(3*a)+rnd()*.4]}),
+ shape(()=>[rnd()*14,rnd()*9,rnd()*6-4]),
+ shape((t,i)=>[(i%12-5.5)*.34,((i/12|0)%12-5.5)*.34,((i/144|0)-4.5)*.34]),
+ shape((t,i)=>{const a=i*2.39996,r=i%5?2.7+rnd()*.3:rnd()*1.2;return[Math.cos(a)*r,Math.sin(a)*r,rnd()*.4]})];
+const mesh=new THREE.InstancedMesh(new THREE.TetrahedronGeometry(.055),new THREE.MeshStandardMaterial({color:0xe8e3d8,metalness:.6,roughness:.35,flatShading:true}),N);
+const group=new THREE.Group();group.add(mesh);scene.add(group);
+const key=new THREE.DirectionalLight(0xfff2dd,1.5);key.position.set(-4,5,6);const rim=new THREE.DirectionalLight(0x8fa4c0,.9);rim.position.set(5,-2,-3);
+scene.add(key,rim,new THREE.AmbientLight(0xffffff,.25));
+const now=S[0].map(()=>new THREE.Vector3(rnd()*30,rnd()*30,rnd()*30)),o=new THREE.Object3D(),goal=new THREE.Vector3();
+let mx=0,my=0,side=2.4;const secs=[...document.querySelectorAll('section')];
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const size=()=>{R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();side=innerWidth>700?2.6:0};addEventListener('resize',size);size();
+R.setAnimationLoop(ms=>{
+ let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight/2)k=i});k%=6;
+ for(let i=0;i<N;i++){goal.copy(S[k%5][i]);
+  if(!k&&!calm){const dx=goal.x-(mx*8.3*cam.aspect-group.position.x),dy=goal.y-(-my*8.3-group.position.y),d=Math.hypot(dx,dy);if(d<1.3){const f=(1.3-d)/(d+.1);goal.x+=dx*f;goal.y+=dy*f;goal.z+=1.3-d}}now[i].lerp(goal,calm?1:.035+(i%7)*.004);o.position.copy(now[i]);o.rotation.set(i+(calm?0:ms*.0004),i*2,0);o.scale.setScalar(.6+(i%9)/10);o.updateMatrix();mesh.setMatrixAt(i,o.matrix)}
+ mesh.instanceMatrix.needsUpdate=true;
+ group.position.x+=([1,-1,0,1,-1,-1][k]*side-group.position.x)*.04;
+ group.position.y=side?0:1.4;group.scale.setScalar(side?1:.7);
+ group.rotation.y=(calm?0:Math.sin(ms*.00025)*.5)+mx*.5;group.rotation.x=my*.3;
+ R.render(scene,cam)});
+}catch(e){console.warn('3D unavailable',e)}
+</script>
+</body>
+</html>
